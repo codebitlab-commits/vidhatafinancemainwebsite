@@ -30,7 +30,7 @@
 - Deliberately excluded: logins, CRM, dashboards, tracking, ERP, complex DB — site must stay simple.
 - All contact details (phone, email, address, WhatsApp, socials, logo) centralized in one config file with placeholders.
 - Legal pages present: Privacy Policy, Terms, Disclaimer.
-- Known fix applied: corrected relative import paths to `@/` alias.
+- Deployment: switching hosting to Netlify via Bolt's Publish flow. Added `netlify.toml` with SPA rewrites so dynamic loan pages resolve on custom domains, plus long-term asset caching. Custom domains are attached through the Netlify dashboard (DNS records), not automatically on publish; any prior Bolt-hosted domain should be disconnected before switching.
 
 ## Open questions & assumptions
 
@@ -38,5 +38,5 @@
 - Verified banking partner logos pending; placeholders in use.
 - Email notification on new enquiries not yet configured (enquiries currently DB-stored).
 - Real customer testimonials pending; placeholders shown.
-- Assumption: Supabase retained only for enquiry storage; deployment target is Vercel with custom domain.
+- Assumption: Supabase retained only for enquiry storage; now deploying to Netlify (earlier assumption of Vercel superseded).
 - SEO structured data usage — exact schema types still to be finalized.
