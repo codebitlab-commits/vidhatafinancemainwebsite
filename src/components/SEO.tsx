@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { SITE_CONFIG } from '../config/site';
 
 interface SEOProps {
   title: string;
@@ -18,7 +19,7 @@ function setMeta(attr: 'name' | 'property', key: string, content: string) {
 }
 
 export default function SEO({ title, description, path = '', structuredData }: SEOProps) {
-  const url = `${'https://vidhatafinance.in'}${path}`;
+  const url = `${SITE_CONFIG.siteUrl}${path}`;
 
   useEffect(() => {
     document.title = title;

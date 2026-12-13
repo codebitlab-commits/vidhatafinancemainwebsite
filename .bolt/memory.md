@@ -28,15 +28,15 @@
 - Enquiries stored in a secure Supabase table with consent notice and success/error states; no fake success if email integration unconfigured; email notification pending.
 - EMI calculator: reducing-balance formula, sliders, chart, labeled as indicative estimates; no page refresh.
 - Deliberately excluded: logins, CRM, dashboards, tracking, ERP, complex DB — site must stay simple.
-- All contact details (phone, email, address, WhatsApp, socials, logo) centralized in one config file with placeholders.
+- All contact details (phone, email, address, WhatsApp, socials, logo) centralized in one config file with placeholders; canonical/site URL now also sourced from this config so SEO tags update in one place.
 - Legal pages present: Privacy Policy, Terms, Disclaimer.
-- Deployment: switching hosting to Netlify via Bolt's Publish flow. Added `netlify.toml` with SPA rewrites so dynamic loan pages resolve on custom domains, plus long-term asset caching. Custom domains are attached through the Netlify dashboard (DNS records), not automatically on publish; any prior Bolt-hosted domain should be disconnected before switching.
+- Hosting: dual-platform setup — `netlify.toml` (SPA rewrites + long-term asset caching) and a Vercel config with equivalent build settings, SPA fallback routing, and asset caching, so dynamic loan pages resolve on either host. Deploy via Bolt Publish flow or direct import; attach custom domains through the host's dashboard (DNS), not automatically on publish.
 
 ## Open questions & assumptions
 
-- Real logo, phone, email, address, WhatsApp number, social links not yet supplied — awaiting client details.
+- Real logo, phone, email, address, WhatsApp number, social links, and final domain not yet supplied — awaiting client details.
 - Verified banking partner logos pending; placeholders in use.
 - Email notification on new enquiries not yet configured (enquiries currently DB-stored).
 - Real customer testimonials pending; placeholders shown.
-- Assumption: Supabase retained only for enquiry storage; now deploying to Netlify (earlier assumption of Vercel superseded).
+- Assumption: Supabase retained only for enquiry storage; site now deployable to both Netlify and Vercel (earlier single-host assumptions superseded).
 - SEO structured data usage — exact schema types still to be finalized.
